@@ -106,7 +106,7 @@ class WebuiManager:
             if comp_id in self.id_to_component:
                 comp = self.id_to_component[comp_id]
                 if comp.__class__.__name__ == "Chatbot":
-                    update_components[comp] = comp.__class__(value=comp_val, type="messages")
+                    update_components[comp] = comp.__class__(value=comp_val)
                 else:
                     update_components[comp] = comp.__class__(value=comp_val)
                     if comp_id == "agent_settings.planner_llm_provider":
