@@ -982,9 +982,8 @@ def create_browser_use_agent_tab(webui_manager: WebuiManager):
             lambda: webui_manager.bu_chat_history,  # Load history dynamically
             elem_id="browser_use_chatbot",
             label="Agent Interaction",
-            type="messages",
             height=600,
-            show_copy_button=True,
+            buttons=["copy"],
         )
         user_input = gr.Textbox(
             label="Your Task or Response",
