@@ -1,10 +1,10 @@
-browser-use==0.1.48
-pyperclip==1.9.0
-gradio==5.31.0
+browser-use==0.13.14
+pyperclip==1.11.0
+gradio==5.50.0
 json-repair
-langchain-mistralai==0.2.4
+langchain-mistralai==0.2.12
 MainContentExtractor==0.0.4
 langchain-ibm==0.3.10
-langchain_mcp_adapters==0.0.9
-langgraph==0.3.34
+langchain_mcp_adapters==0.3.2
+langgraph==0.6.11
 langchain-community
