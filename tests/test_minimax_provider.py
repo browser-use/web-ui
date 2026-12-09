@@ -13,7 +13,7 @@ from src.webui.components.deep_research_agent_tab import _initialize_llm as rese
 from src.webui.webui_manager import WebuiManager
 
 
-EXPECTED_MODELS = ["MiniMax-M3.1-Flash", "MiniMax-M3"]
+EXPECTED_MODELS = ["MiniMax-M3.1-Flash", "MiniMax-M4", "MiniMax-M3"]
 EXPLICIT_MODELS = EXPECTED_MODELS + ["MiniMax-M2.7", "custom-model"]
 EXPECTED_URLS = {
     "minimax": "https://api.minimax.io/v1/chat/completions",
