@@ -25,7 +25,7 @@ We would like to officially thank [WarmShao](https://github.com/warmshao) for hi
 
 ### Option 1: Local Installation
 
-Read the [quickstart guide](https://browser-use.com) or follow the steps below to get started.
+Read the [quickstart guide](https://docs.browser-use.com/open-source/quickstart) or follow the steps below to get started.
 
 #### Step 1: Clone the Repository
 ```bash
