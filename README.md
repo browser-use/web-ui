@@ -1,4 +1,4 @@
-<img src="./assets/web-ui.png" alt="Browser Use Web UI" width="full"/>
+<img src="./assets/web-ui.png" alt="Browser Use Web UI" width="100%"/>
 
 <br/>
 
@@ -25,7 +25,7 @@ We would like to officially thank [WarmShao](https://github.com/warmshao) for hi
 
 ### Option 1: Local Installation
 
-Read the [quickstart guide](https://docs.browser-use.com/quickstart#prepare-the-environment) or follow the steps below to get started.
+Read the [quickstart guide](https://browser-use.com) or follow the steps below to get started.
 
 #### Step 1: Clone the Repository
 ```bash
@@ -88,7 +88,7 @@ cp .env.example .env
     python webui.py --ip 127.0.0.1 --port 7788
     ```
 2. **Access the WebUI:** Open your web browser and navigate to `http://127.0.0.1:7788`.
-3. **Using Your Own Browser(Optional):**
+3. **Using Your Own Browser (Optional):**
     - Set `BROWSER_PATH` to the executable path of your browser and `BROWSER_USER_DATA` to the user data directory of your browser. Leave `BROWSER_USER_DATA` empty if you want to use local user data.
       - Windows
         ```env
@@ -134,7 +134,7 @@ cp .env.example .env
 ```bash
 docker compose up --build
 ```
-For ARM64 systems (e.g., Apple Silicon Macs), please run follow command:
+For ARM64 systems (e.g., Apple Silicon Macs), please run the following command:
 ```bash
 TARGETPLATFORM=linux/arm64 docker compose up --build
 ```
@@ -147,5 +147,5 @@ TARGETPLATFORM=linux/arm64 docker compose up --build
 
 ## Changelog
 - [x] **2025/01/26:** Thanks to @vvincent1234. Now browser-use-webui can combine with DeepSeek-r1 to engage in deep thinking!
-- [x] **2025/01/10:** Thanks to @casistack. Now we have Docker Setup option and also Support keep browser open between tasks.[Video tutorial demo](https://github.com/browser-use/web-ui/issues/1#issuecomment-2582511750).
+- [x] **2025/01/10:** Thanks to @casistack. Now we have Docker Setup option and also Support keep browser open between tasks. [Video tutorial demo](https://github.com/browser-use/web-ui/issues/1#issuecomment-2582511750).
 - [x] **2025/01/06:** Thanks to @richard-devbot. A New and Well-Designed WebUI is released. [Video tutorial demo](https://github.com/warmshao/browser-use-webui/issues/1#issuecomment-2573393113).
