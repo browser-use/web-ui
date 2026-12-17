@@ -1,4 +1,4 @@
-<img src="./assets/web-ui.png" alt="Browser Use Web UI" width="100%"/>
+<img src="./assets/web-ui.png" alt="Browser Use Web UI" style="width: 100%; height: auto;"/>
 
 <br/>
 
