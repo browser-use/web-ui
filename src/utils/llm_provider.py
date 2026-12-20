@@ -136,7 +136,8 @@ class DeepSeekR1ChatOllama(ChatOllama):
             stop: Optional[list[str]] = None,
             **kwargs: Any,
     ) -> AIMessage:
-        return self._parse_response(await super().ainvoke(input=input))
+        response = await super().ainvoke(input=input, config=config, stop=stop, **kwargs)
+        return self._parse_response(response)
 
     def invoke(
             self,
@@ -146,7 +147,8 @@ class DeepSeekR1ChatOllama(ChatOllama):
             stop: Optional[list[str]] = None,
             **kwargs: Any,
     ) -> AIMessage:
-        return self._parse_response(super().invoke(input=input))
+        response = super().invoke(input=input, config=config, stop=stop, **kwargs)
+        return self._parse_response(response)
 
 
 def get_llm_model(provider: str, **kwargs):
