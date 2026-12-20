@@ -116,6 +116,18 @@ class DeepSeekR1ChatOpenAI(ChatOpenAI):
 
 class DeepSeekR1ChatOllama(ChatOllama):
 
+    @staticmethod
+    def _parse_response(message: AIMessage) -> AIMessage:
+        if not isinstance(message.content, str):
+            return message
+        reasoning, separator, content = message.content.partition("</think>")
+        if not separator:
+            return message
+        return message.model_copy(update={
+            "reasoning_content": reasoning.replace("<think>", ""),
+            "content": content.rsplit("**JSON Response:**", 1)[-1],
+        })
+
     async def ainvoke(
             self,
             input: LanguageModelInput,
@@ -124,13 +136,7 @@ class DeepSeekR1ChatOllama(ChatOllama):
             stop: Optional[list[str]] = None,
             **kwargs: Any,
     ) -> AIMessage:
-        org_ai_message = await super().ainvoke(input=input)
-        org_content = org_ai_message.content
-        reasoning_content = org_content.split("</think>")[0].replace("<think>", "")
-        content = org_content.split("</think>")[1]
-        if "**JSON Response:**" in content:
-            content = content.split("**JSON Response:**")[-1]
-        return AIMessage(content=content, reasoning_content=reasoning_content)
+        return self._parse_response(await super().ainvoke(input=input))
 
     def invoke(
             self,
@@ -140,13 +146,7 @@ class DeepSeekR1ChatOllama(ChatOllama):
             stop: Optional[list[str]] = None,
             **kwargs: Any,
     ) -> AIMessage:
-        org_ai_message = super().invoke(input=input)
-        org_content = org_ai_message.content
-        reasoning_content = org_content.split("</think>")[0].replace("<think>", "")
-        content = org_content.split("</think>")[1]
-        if "**JSON Response:**" in content:
-            content = content.split("**JSON Response:**")[-1]
-        return AIMessage(content=content, reasoning_content=reasoning_content)
+        return self._parse_response(super().invoke(input=input))
 
 
 def get_llm_model(provider: str, **kwargs):
