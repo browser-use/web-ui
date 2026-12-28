@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 def strtobool(value: str) -> bool:
     """Parse a boolean env value like the removed distutils.util.strtobool."""
-    value = value.strip().lower()
+    value = value.lower()
     if value in ("y", "yes", "t", "true", "on", "1"):
         return True
     if value in ("n", "no", "f", "false", "off", "0"):
